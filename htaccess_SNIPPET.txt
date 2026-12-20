@@ -1,0 +1,35 @@
+# ===========================================================================
+# POSHMASTER - lines to ADD to the existing .htaccess on the live server
+# (Do NOT replace the file. Paste these lines at the very TOP, above
+#  the "# BEGIN WordPress" block, then save.)
+# ===========================================================================
+
+# 1) Serve the new Home page before WordPress's index.php
+DirectoryIndex index.html index.php
+
+# 2) Old WordPress addresses -> new pages (keeps Google ranking and bookmarks)
+#    Check each OLD address in WordPress > Pages before you paste. Remove any line
+#    whose old page does not exist. Keep the trailing slash on the old address.
+Redirect 301 /employee-posh-training/ https://www.poshmaster.ai/employees.html
+Redirect 301 /ic-member-certification/ https://www.poshmaster.ai/ic-members.html
+Redirect 301 /external-member-certification/ https://www.poshmaster.ai/external-members.html
+Redirect 301 /pricing/ https://www.poshmaster.ai/pricing.html
+Redirect 301 /novera/ https://www.poshmaster.ai/novera.html
+
+# 3) Faster pages: compression and browser cache
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/x-icon "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# 4) Always use https and www (remove if the host already does this)
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.poshmaster.ai%{REQUEST_URI} [L,R=301]

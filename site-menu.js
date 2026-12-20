@@ -1,0 +1,142 @@
+/* ============================================================
+   POSHMASTER SITE MENU
+   Change the order of the top menu or the Quick menu by moving
+   whole lines up or down. Every line ends with a comma, so a
+   moved line never breaks anything. Keep the quotes around every
+   word. Save the file and refresh the page.
+   "label" is the text people see. "link" is the page it opens.
+   ============================================================ */
+window.PM_MENU = {
+  "menu": [
+    {"label": "Home", "link": "index.html"},
+    {"label": "Employees", "link": "employees.html"},
+    {"label": "IC Members", "link": "ic-members.html"},
+    {"label": "External Members", "link": "external-members.html"},
+    {"label": "Novera®", "link": "novera.html"},
+    {"label": "Pricing", "link": "pricing.html"},
+  ],
+
+  "quickMenu": {
+    "title": "Quick menu",
+    "links": [
+      {"label": "I train employees", "link": "employees.html"},
+      {"label": "I am on the Internal Committee", "link": "ic-members.html"},
+      {"label": "I am, or want to be, an External Member", "link": "external-members.html"},
+      {"label": "Meet Novera®, the AI POSH Coach", "link": "novera.html"},
+      {"label": "See all prices", "link": "pricing.html"},
+    ],
+    "buttons": [
+      {"label": "Book a 20-minute call", "link": "employees.html#book-call", "style": "gold"},
+      {"label": "Enquire", "link": "index.html#enquire", "style": "line"},
+    ]
+  }
+};
+
+/* ============================================================
+   GO-LIVE SETTINGS  (fill these in once; every page uses them)
+   Paste each link between the quotes. Leave "" if you do not have it yet.
+   - pay: the payment-page link for each course plan (Razorpay, Cashfree,
+     PayU, Instamojo etc.). While a link is empty, the Enroll button opens
+     the enquiry form for that plan, so no click is ever dead.
+   - formEndpoint: the web address that receives every enquiry form
+     (Google Apps Script web app, Formspree, Web3Forms or your CRM).
+   - bookingUrl: the calendar link for "Book a call" (Calendly, Zoho, Google).
+   - whatsapp: number with country code and no plus or spaces, e.g. 919876543210.
+   - email / phone: shown in the strip above the menu and in the footer.
+   - ga4 / gtm: Google Analytics 4 id (G-XXXXXXXXXX) or Tag Manager id (GTM-XXXXXXX).
+   ============================================================ */
+window.PM_SITE = {
+  "pay": {
+    "ic_basic": "",
+    "ic_ai": "",
+    "em_basic": "",
+    "em_ai": "",
+    "combo_basic": "",
+    "combo_ai": "",
+    "combopro_basic": "",
+    "combopro_ai": ""
+  },
+  "formEndpoint": "",
+  "bookingUrl": "",
+  "whatsapp": "",
+  "email": "info@poshmaster.ai",
+  "phone": "+91-93448-20226",
+  "ga4": "",
+  "gtm": ""
+};
+
+/* ---- engine below: no need to edit ---- */
+(function(){
+  var v;
+  try{Object.defineProperty(window,'PM_CONFIG',{configurable:true,get:function(){return v},set:function(o){
+    o=o||{};var S=window.PM_SITE||{};
+    ['formEndpoint','bookingUrl','whatsapp'].forEach(function(k){if(S[k])o[k]=S[k]});
+    var p={},k;for(k in (o.pay||{}))p[k]=o.pay[k];for(k in (S.pay||{}))if(S.pay[k])p[k]=S.pay[k];o.pay=p;v=o}})}catch(e){}
+  var f=window.fetch;
+  if(f)window.fetch=function(u,o){try{if(/script\.google(usercontent)?\.com/.test(String(u))&&o){o=Object.assign({},o,{mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}})}}catch(e){}return f.call(this,u,o)};
+  var S=window.PM_SITE||{};
+  window.dataLayer=window.dataLayer||[];
+  function ld(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)}
+  if(S.gtm){window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});ld('https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(S.gtm))}
+  else if(S.ga4){window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',S.ga4);ld('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(S.ga4))}
+})();
+
+/* ---- phone menu: hamburger button and full-width panel (phones and small tablets) ----
+   It reads the same menu list at the top of this file, so reordering the menu changes it too. */
+(function(){
+  var css='.pm .pm-hb,.pm .pm-mm{display:none}'
+  +'@media (max-width:900px){'
+  +'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}'
+  +'.pm .pm-hb{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;padding:0;margin-left:10px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}'
+  +'.pm .pm-hb span{display:block;width:20px;height:2.5px;border-radius:2px;background:#fff;transition:transform .22s cubic-bezier(.23,1,.32,1),opacity .15s}'
+  +'.pm .pm-hb[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}'
+  +'.pm .pm-hb[aria-expanded="true"] span:nth-child(2){opacity:0}'
+  +'.pm .pm-hb[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}'
+  +'.pm .pm-hb:focus-visible{outline:3px solid #FFCB2E;outline-offset:2px}'
+  +'.pm .pm-mm{display:block;position:fixed;left:0;right:0;z-index:58;background:#1A0848;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 26px 44px rgba(10,2,30,.5);padding:6px 18px 14px;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .22s cubic-bezier(.23,1,.32,1),visibility 0s linear .22s}'
+  +'.pm .pm-mm.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}'
+  +'.pm .pm-mm a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 4px;color:#E6DCFF;font:700 17.5px/1.2 Inter,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.09);-webkit-tap-highlight-color:transparent}'
+  +'.pm .pm-mm a:last-child{border-bottom:0}'
+  +'.pm .pm-mm a::after{content:"\\203A";font-size:24px;font-weight:400;color:#FFCB2E;opacity:.8}'
+  +'.pm .pm-mm a[aria-current="page"]{color:#FFCB2E}'
+  +'.pm .pm-mm a:active{background:rgba(255,255,255,.06)}'
+  +'html,body,.pm{overflow-x:clip}'
+  +'/* pm-small-text */.pm small,.pm .sbn,.pm .sinc,.pm .ploc span,.pm .rrl,.pm .vfree,.pm .pfree,.pm .dummy,.pm .free,.pm .nvl{font-size:12px!important}'
+  +'.pm .pm-mm sup{font-size:.6em}'
+  +'.pm .pm-mm .pm-mm-b{display:flex;flex-direction:column;gap:10px;padding:14px 0 4px}'
+  +'.pm .pm-mm .pm-mm-b a{justify-content:center;min-height:50px;border:0;border-radius:999px;font-size:16.5px}'
+  +'.pm .pm-mm .pm-mm-b a::after{content:none}'
+  +'.pm .pm-mm .pm-mm-b a.gold{background:linear-gradient(180deg,#FFE36A,#FFCB2E 55%,#F2AE00);color:#1E0B47}'
+  +'.pm .pm-mm .pm-mm-b a.line{border:1.5px solid rgba(255,255,255,.55);color:#fff}'
+  +'.pm .brand{flex:none}'
+  +'.pm .hdr .hact .btn-ghost{display:none}'
+  +'.pm .bar .act .btn,.pm .hdr .hact .btn{padding:10px 16px!important;font-size:14px!important;white-space:nowrap}'
+  +'.pm .ctop .cw{height:44px}'
+  +'.pm .ctop a{padding:13px 0}'
+  +'.pm footer.gfoot a{display:inline-block;padding:9px 0}'
+  +'.pm input[type="checkbox"]{width:22px;height:22px}'
+  +'}';
+  function init(){
+    var M=window.PM_MENU,root=document.querySelector('.pm'),hdr=document.querySelector('.pm .bar .wrap,.pm .hdr .hrow');
+    if(!M||!M.menu||!root||!hdr)return;
+    var st=document.createElement('style');st.id='pm-mobile-shared';st.textContent=css;document.head.appendChild(st);
+    var here=(location.pathname.split('/').pop()||'index.html');
+    function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+    var btn=document.createElement('button');btn.type='button';btn.className='pm-hb';btn.setAttribute('aria-label','Open menu');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','pm-mm');btn.innerHTML='<span></span><span></span><span></span>';
+    var nav=document.createElement('nav');nav.className='pm-mm';nav.id='pm-mm';nav.setAttribute('aria-label','Site menu');
+    nav.innerHTML=M.menu.map(function(i){return '<a href="'+i.link+'"'+(i.link===here?' aria-current="page"':'')+'><span>'+esc(i.label).replace('®','<sup>&reg;</sup>')+'</span></a>'}).join('');
+    /* the two quick buttons, unless this page already shows them in its own bottom bar */
+    var qb=((M.quickMenu||{}).buttons||[]).filter(function(b){return (b.link.split('#')[0]||here)!==here});
+    if(qb.length)nav.innerHTML+='<div class="pm-mm-b">'+qb.map(function(b){return '<a class="'+(b.style==='gold'?'gold':'line')+'" href="'+b.link+'">'+esc(b.label)+'</a>'}).join('')+'</div>';
+    hdr.appendChild(btn);root.appendChild(nav);
+    function place(){var h=hdr.closest('header,.bar')||hdr,b=h.getBoundingClientRect().bottom;nav.style.top=Math.max(0,Math.round(b))+'px';nav.style.maxHeight='calc(100vh - '+Math.round(b)+'px - 84px)'}
+    function set(o){if(o)place();nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu')}
+    btn.addEventListener('click',function(e){e.stopPropagation();set(!nav.classList.contains('open'))});
+    nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+    document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target))set(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+    window.addEventListener('resize',function(){if(window.innerWidth>900)set(false)});
+    window.addEventListener('scroll',function(){if(nav.classList.contains('open'))place()},{passive:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
