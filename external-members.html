@@ -1567,7 +1567,7 @@ document.querySelectorAll('.pm form.lead').forEach(function(form){
     var data={};new FormData(form).forEach(function(v,k){data[k]=v});
     data.segment=segOf(data.role);data.submitted_at=new Date().toISOString();
     var done=function(){form.querySelector('.fields').style.display='none';form.querySelector('.ok').classList.add('on')};
-    if(CFG.formEndpoint){fetch(CFG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(done).catch(done)}else{done()}
+    if(CFG.formEndpoint){fetch(CFG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(done,function(){pmFormFail(form)})}else{pmFormFail(form)}
   });
   form.querySelectorAll('.book').forEach(function(b){if(CFG.bookingUrl){b.setAttribute('href',CFG.bookingUrl)}});
 });

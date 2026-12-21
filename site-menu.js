@@ -56,7 +56,7 @@ window.PM_SITE = {
     "combopro_basic": "",
     "combopro_ai": ""
   },
-  "formEndpoint": "",
+  "formEndpoint": "https://script.google.com/macros/s/AKfycbwF_BLnzU_oeq6oUxP7GchA0MfqpGLq_6J_jbCvoCpz177_BVXopYPnHkf0vkpOfaMb/exec",
   "bookingUrl": "",
   "whatsapp": "",
   "email": "info@poshmaster.ai",
@@ -73,7 +73,20 @@ window.PM_SITE = {
     ['formEndpoint','bookingUrl','whatsapp'].forEach(function(k){if(S[k])o[k]=S[k]});
     var p={},k;for(k in (o.pay||{}))p[k]=o.pay[k];for(k in (S.pay||{}))if(S.pay[k])p[k]=S.pay[k];o.pay=p;v=o}})}catch(e){}
   var f=window.fetch;
-  if(f)window.fetch=function(u,o){try{if(/script\.google(usercontent)?\.com/.test(String(u))&&o){o=Object.assign({},o,{mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}})}}catch(e){}return f.call(this,u,o)};
+  /* Google Apps Script form receiver: send as plain text, read the answer, and fail honestly.
+     A lead_id is added so a repeat send of the same enquiry is saved only once. */
+  function gas(u,o){
+    var body=o.body;
+    try{var d=JSON.parse(body);if(!d.lead_id){d.lead_id=Date.now().toString(36)+Math.random().toString(36).slice(2,8)}body=JSON.stringify(d)}catch(e){}
+    var base={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body};
+    return f(u,Object.assign({redirect:'follow'},base)).then(function(r){
+      return r.json().then(function(j){if(j&&j.ok)return j;throw new Error('rejected')});
+    },function(){
+      /* the browser would not let us read the answer: send once more without reading it */
+      return f(u,Object.assign({mode:'no-cors'},base)).then(function(){return{ok:true,opaque:true}});
+    });
+  }
+  if(f)window.fetch=function(u,o){try{if(/script\.google(usercontent)?\.com/.test(String(u))&&o){return gas(u,o)}}catch(e){}return f.call(this,u,o)};
   var S=window.PM_SITE||{};
   window.dataLayer=window.dataLayer||[];
   function ld(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)}
@@ -137,6 +150,33 @@ window.PM_SITE = {
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
     window.addEventListener('resize',function(){if(window.innerWidth>900)set(false)});
     window.addEventListener('scroll',function(){if(nav.classList.contains('open'))place()},{passive:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* ---- enquiry forms: "Sending..." state and an honest message when sending fails ---- */
+(function(){
+  function sbtn(form){return form.querySelector('button[type="submit"],button:not([type]),input[type="submit"]')}
+  window.pmFormFail=function(form){
+    try{
+      var b=sbtn(form);if(b){b.disabled=false;if(b.getAttribute('data-pm-label')){b.textContent=b.getAttribute('data-pm-label')}}
+      var S=window.PM_SITE||{},box=form.querySelector('.pm-err');
+      if(!box){box=document.createElement('div');box.className='pm-err';box.setAttribute('role','alert');
+        box.style.cssText='margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FFF1F1;border:1.5px solid #E5A3A3;color:#7A1010;font:600 14.5px/1.45 Inter,"Segoe UI",Roboto,Arial,sans-serif';
+        var fl=form.querySelector('.fields')||form;fl.appendChild(box)}
+      box.innerHTML='We could not send your details. Please try again, or call <a href="tel:'+(S.phone||'').replace(/[^+\d]/g,'')+'" style="color:inherit;text-decoration:underline">'+(S.phone||'')+'</a> or email <a href="mailto:'+(S.email||'')+'" style="color:inherit;text-decoration:underline">'+(S.email||'')+'</a>.';
+      box.style.display='block';
+    }catch(e){}
+  };
+  function init(){
+    document.querySelectorAll('.pm form.lead').forEach(function(form){
+      form.addEventListener('submit',function(){
+        var hp=form.querySelector('.hp input');if(hp&&hp.value)return;
+        if(form.checkValidity&&!form.checkValidity())return;
+        var old=form.querySelector('.pm-err');if(old)old.style.display='none';
+        var b=sbtn(form);if(b&&!b.disabled){b.setAttribute('data-pm-label',b.textContent);b.disabled=true;b.textContent='Sending\u2026'}
+      },true); /* capture: runs before the page's own handler, so a quick failure can reset the button */
+    });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
