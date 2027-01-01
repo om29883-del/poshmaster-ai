@@ -193,7 +193,7 @@ window.PM_SITE = {
 /* ---- "When should we call you?" : date and time choice on the enquiry and call forms ----
    The two choices are joined into "preferred_time", which goes to the Google Sheet and the alert email. */
 (function(){
-  var SLOTS=[10,11,12,14,15,16,17];               /* starting hour, India time; each slot is one hour */
+  var SLOTS=[7,8,9,10,11,12,13,14,15,16,17,18,19];               /* starting hour, India time; each slot is one hour */
   function two(n){return (n<10?'0':'')+n}
   function h12(h){return ((h+11)%12+1)+(h<12?' am':' pm')}
   function india(){return new Date(Date.now()+330*60000)} /* read with getUTC... */
