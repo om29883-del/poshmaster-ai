@@ -1110,13 +1110,13 @@ else if(q==='1'||(!seen()&&!rm&&P.mode!=='off')){begin()}
 <div class="fcard"><form class="lead" id="pm-form" data-type="quote" data-page="employee-posh-training" novalidate><div class="fields">
 <div class="row"><div class="f"><label for="q-name">Your name <span class="req">*</span></label><input id="q-name" name="name" required autocomplete="name"></div>
 <div class="f"><label for="q-email">Work email <span class="req">*</span></label><input id="q-email" name="email" type="email" required autocomplete="email"></div></div>
-<div class="row"><div class="f"><label for="q-phone">Phone / WhatsApp <span class="req">*</span></label><input id="q-phone" name="phone" type="tel" required autocomplete="tel"></div>
+<div class="row"><div class="f"><label for="q-phone">WhatsApp number <span class="req">*</span></label><input id="q-phone" name="phone" type="tel" required autocomplete="tel"></div>
 <div class="f"><label for="q-org">Company <span class="req">*</span></label><input id="q-org" name="organisation" required autocomplete="organization"></div></div>
 <div class="row"><div class="f"><label for="headcount">Employees to train <span class="req">*</span></label><select name="headcount" id="headcount" required><option value="">Select</option><option>Up to 100</option><option>100 to 1,000</option><option>1,000+</option></select></div>
 <div class="f"><label for="interest">I need <span class="req">*</span></label><select name="interest" id="interest" required><option value="">Select</option><option>E-learning for all employees</option><option>E-learning plus classroom</option><option>E-learning plus virtual live</option><option>Employees + Managers bundle</option><option>Employees + IC member certification</option><option>Not sure yet</option></select></div></div>
 <div class="f"><label for="q-msg">Anything else? (optional)</label><textarea id="q-msg" name="message"></textarea></div>
 <input type="hidden" name="role" value="HR / L&amp;D / compliance"><input type="hidden" name="mix" id="mixfield" value="">
-<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+<div class="row pm-when"><div class="f"><label>Date to call you (optional)<input type="date" class="pm-date"></label></div><div class="f"><label>Time (IST) (optional)<select class="pm-time"><option value="">Select</option></select></label></div></div><input type="hidden" name="preferred_time" class="pm-pt"><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
 <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about this quote, as per the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>
 <p class="ferr" role="alert">Please fill in the highlighted fields.</p>
 <button class="btn btn-gold btn-block" type="submit">Get my quote</button></div>
@@ -1185,11 +1185,11 @@ try{var pq=new URLSearchParams(location.search).get('plan');if(pq&&PLANS[pq]&&do
 <div class="modal" id="pm-modal" role="dialog" aria-modal="true" aria-label="Book a 20-minute call"><form class="lead" data-type="call" data-page="employee-posh-training" novalidate><button type="button" class="x" aria-label="Close">&times;</button><div class="fields">
 <h3 class="mt">Book a 20-minute call</h3><p class="ms">Tell us when suits you. We call, show the course on screen and answer your team&rsquo;s questions. No obligation.</p>
 <div class="f"><label for="c-name">Your name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
-<div class="row"><div class="f"><label for="c-phone">Phone / WhatsApp <span class="req">*</span></label><input id="c-phone" name="phone" type="tel" required autocomplete="tel"></div>
+<div class="row"><div class="f"><label for="c-phone">WhatsApp number <span class="req">*</span></label><input id="c-phone" name="phone" type="tel" required autocomplete="tel"></div>
 <div class="f"><label for="c-email">Work email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div></div>
 <div class="row"><div class="f"><label for="c-org">Company <span class="req">*</span></label><input id="c-org" name="organisation" required autocomplete="organization"></div>
 <div class="f"><label for="c-hc">Employees <span class="req">*</span></label><select id="c-hc" name="headcount" required><option value="">Select</option><option>Up to 100</option><option>100 to 1,000</option><option>1,000+</option></select></div></div>
-<div class="f"><label for="c-time">Best time to call <span class="req">*</span></label><select id="c-time" name="preferred_time" required><option value="">Select</option><option>Morning (9 to 12)</option><option>Afternoon (12 to 4)</option><option>Late afternoon (4 to 6)</option><option>Any time</option></select></div>
+<div class="row pm-when"><div class="f"><label>Date to call you <span class="req">*</span><input type="date" class="pm-date" required></label></div><div class="f"><label>Time (IST) <span class="req">*</span><select class="pm-time" required><option value="">Select</option></select></label></div></div><input type="hidden" name="preferred_time" class="pm-pt">
 <input type="hidden" name="role" value="HR / L&amp;D / compliance">
 <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
 <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted by call, email and WhatsApp about this request, as per the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>

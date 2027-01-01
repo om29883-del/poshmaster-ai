@@ -189,3 +189,41 @@ window.PM_SITE = {
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* ---- "When should we call you?" : date and time choice on the enquiry and call forms ----
+   The two choices are joined into "preferred_time", which goes to the Google Sheet and the alert email. */
+(function(){
+  var SLOTS=[10,11,12,14,15,16,17];               /* starting hour, India time; each slot is one hour */
+  function two(n){return (n<10?'0':'')+n}
+  function h12(h){return ((h+11)%12+1)+(h<12?' am':' pm')}
+  function india(){return new Date(Date.now()+330*60000)} /* read with getUTC... */
+  function init(){
+    var st=document.createElement('style');
+    st.textContent='.pm .pm-when input,.pm .pm-when select{display:block;width:100%;box-sizing:border-box;min-height:44px;margin-top:6px;font:inherit;font-size:16px}'
+      +((window.PM_SITE||{}).bookingUrl?'':'.pm form.lead .ok a.book{display:none!important}');
+    document.head.appendChild(st);
+    [].slice.call(document.querySelectorAll('form.lead')).forEach(function(form){
+      var d=form.querySelector('.pm-date'),t=form.querySelector('.pm-time'),out=form.querySelector('.pm-pt');
+      if(!d||!t||!out)return;
+      var now=india(),today=now.getUTCFullYear()+'-'+two(now.getUTCMonth()+1)+'-'+two(now.getUTCDate());
+      d.min=today;
+      var like=form.querySelector('input[name="name"]');if(like){d.className+=' '+like.className;t.className+=' '+like.className}
+      function fill(){
+        var keep=t.value,hr=india().getUTCHours();
+        t.options.length=1;
+        SLOTS.forEach(function(h){if(d.value===today&&h<=hr)return;var x=h12(h)+' to '+h12(h+1);t.add(new Option(x,x))});
+        t.value=keep;if(t.selectedIndex<0)t.selectedIndex=0;
+      }
+      function join(){
+        var sunday=d.value&&new Date(d.value+'T00:00:00Z').getUTCDay()===0;
+        d.setCustomValidity(sunday?'Please choose a day from Monday to Saturday.':'');
+        var day=d.value?new Date(d.value+'T00:00:00Z').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'';
+        out.value=[day,t.value].filter(Boolean).join(', ');
+        if(sunday)d.reportValidity();
+      }
+      d.addEventListener('change',function(){fill();join()});t.addEventListener('change',join);
+      fill();
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
