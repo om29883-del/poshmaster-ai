@@ -1,0 +1,23 @@
+# Old WordPress addresses -> new pages
+/employees-managers /employees 301
+/employees-managers/ /employees 301
+/ic-member-certificate /ic-members 301
+/ic-member-certificate/ /ic-members 301
+/external-members-certification /external-members 301
+/external-members-certification/ /external-members 301
+/privacy-policy-2 /privacy 301
+/privacy-policy-2/ /privacy 301
+/terms-conditions /terms 301
+/terms-conditions/ /terms 301
+/about-us / 301
+/about-us/ / 301
+/blogs / 301
+/blogs/ / 301
+/contact-us / 301
+/contact-us/ / 301
+/directory / 301
+/directory/ / 301
+/facilitator / 301
+/facilitator/ / 301
+/offerings / 301
+/offerings/ / 301

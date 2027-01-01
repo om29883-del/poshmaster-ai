@@ -62,6 +62,8 @@ window.PM_SITE = {
   "email": "info@poshmaster.ai",
   "phone": "+91-93448-20226",
   "ga4": "",
+  "adsId": "AW-18551863814",
+  "adsLabel": "5CeoCPm2xLAdEIb0m45F",
   "gtm": ""
 };
 
@@ -80,10 +82,10 @@ window.PM_SITE = {
     try{var d=JSON.parse(body);if(!d.lead_id){d.lead_id=Date.now().toString(36)+Math.random().toString(36).slice(2,8)}body=JSON.stringify(d)}catch(e){}
     var base={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body};
     return f(u,Object.assign({redirect:'follow'},base)).then(function(r){
-      return r.json().then(function(j){if(j&&j.ok)return j;throw new Error('rejected')});
+      return r.json().then(function(j){if(j&&j.ok){lead();return j}throw new Error('rejected')});
     },function(){
       /* the browser would not let us read the answer: send once more without reading it */
-      return f(u,Object.assign({mode:'no-cors'},base)).then(function(){return{ok:true,opaque:true}});
+      return f(u,Object.assign({mode:'no-cors'},base)).then(function(){lead();return{ok:true,opaque:true}});
     });
   }
   if(f)window.fetch=function(u,o){try{if(/script\.google(usercontent)?\.com/.test(String(u))&&o){return gas(u,o)}}catch(e){}return f.call(this,u,o)};
@@ -91,7 +93,14 @@ window.PM_SITE = {
   window.dataLayer=window.dataLayer||[];
   function ld(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)}
   if(S.gtm){window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});ld('https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(S.gtm))}
-  else if(S.ga4){window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',S.ga4);ld('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(S.ga4))}
+  /* Google Analytics and Google Ads run only on the real domain, so demo visits and tests are not counted */
+  var live=/(^|\.)poshmaster\.ai$/.test(location.hostname);
+  if(live&&(S.ga4||S.adsId)){window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());
+    if(S.ga4)window.gtag('config',S.ga4);if(S.adsId)window.gtag('config',S.adsId);
+    ld('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(S.ga4||S.adsId))}
+  /* called only after an enquiry was really sent */
+  function lead(){try{if(!live||!window.gtag)return;if(S.ga4)window.gtag('event','generate_lead',{send_to:S.ga4});
+    if(S.adsId&&S.adsLabel)window.gtag('event','conversion',{send_to:S.adsId+'/'+S.adsLabel,value:1,currency:'INR'})}catch(e){}}
 })();
 
 /* ---- phone menu: hamburger button and full-width panel (phones and small tablets) ----
